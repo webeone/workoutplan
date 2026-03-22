@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Huberman Strength Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- HEADER -->
+    <header id="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="8" width="4" height="12" rx="1" fill="#ff6b35"/>
+              <rect x="8" y="4" width="4" height="20" rx="1" fill="#ff6b35"/>
+              <rect x="14" y="2" width="4" height="24" rx="1" fill="#00d4ff"/>
+              <rect x="20" y="6" width="4" height="16" rx="1" fill="#00d4ff"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="app-title">HUBERMAN STRENGTH LAB</h1>
+            <p class="app-date" id="currentDate"></p>
+          </div>
+        </div>
+        <div class="schedule-toggle" id="scheduleToggle">
+          <button class="toggle-btn active" data-schedule="A" id="btnScheduleA">
+            <span class="toggle-label">A</span>
+            <span class="toggle-sub">STRENGTH</span>
+          </button>
+          <button class="toggle-btn" data-schedule="B" id="btnScheduleB">
+            <span class="toggle-label">B</span>
+            <span class="toggle-sub">HYPERTROPHY</span>
+          </button>
+        </div>
+      </div>
+      <!-- DAY SELECTOR -->
+      <nav class="day-selector" id="daySelector">
+        <button class="day-btn" data-day="0">S</button>
+        <button class="day-btn" data-day="1">M</button>
+        <button class="day-btn" data-day="2">T</button>
+        <button class="day-btn" data-day="3">W</button>
+        <button class="day-btn" data-day="4">T</button>
+        <button class="day-btn" data-day="5">F</button>
+        <button class="day-btn" data-day="6">S</button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+      <!-- Dynamically rendered -->
+    </main>
+
+    <!-- REST TIMER MODAL -->
+    <div class="timer-modal" id="restTimerModal">
+      <div class="timer-modal-content">
+        <div class="timer-display" id="timerDisplay">02:00</div>
+        <div class="timer-label">REST TIMER</div>
+        <div class="breathing-reminder" id="breathingReminder">
+          <div class="breathing-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+              <path d="M8 12s1.5-3 4-3 4 3 4 3-1.5 3-4 3-4-3-4-3z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="breathing-title">Physiological Sigh</p>
+            <p class="breathing-desc">Double inhale through nose, long exhale through mouth</p>
+          </div>
+        </div>
+        <div class="timer-presets">
+          <button class="timer-preset-btn" data-seconds="90">90s</button>
+          <button class="timer-preset-btn" data-seconds="120">2m</button>
+          <button class="timer-preset-btn active" data-seconds="180">3m</button>
+          <button class="timer-preset-btn" data-seconds="240">4m</button>
+        </div>
+        <div class="timer-controls">
+          <button class="timer-ctrl-btn" id="timerStartPause">
+            <svg id="timerPlayIcon" width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="5,3 19,12 5,21"/></svg>
+            <svg id="timerPauseIcon" width="24" height="24" viewBox="0 0 24 24" fill="#fff" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="timer-ctrl-btn" id="timerReset">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+        </div>
+        <button class="timer-close-btn" id="timerClose">CLOSE</button>
+      </div>
+    </div>
+
+    <!-- LOG SET MODAL -->
+    <div class="log-modal" id="logModal">
+      <div class="log-modal-content">
+        <h3 class="log-modal-title" id="logModalTitle">LOG SET</h3>
+        <p class="log-modal-exercise" id="logModalExercise"></p>
+        <div class="log-fields">
+          <div class="log-field">
+            <label>WEIGHT (LB)</label>
+            <div class="stepper">
+              <button class="stepper-btn" id="weightDown">−</button>
+              <input type="number" id="logWeight" value="0" min="0" step="5">
+              <button class="stepper-btn" id="weightUp">+</button>
+            </div>
+          </div>
+          <div class="log-field">
+            <label>REPS</label>
+            <div class="stepper">
+              <button class="stepper-btn" id="repsDown">−</button>
+              <input type="number" id="logReps" value="8" min="1" step="1">
+              <button class="stepper-btn" id="repsUp">+</button>
+            </div>
+          </div>
+          <div class="log-field rpe-field">
+            <label>RPE <span class="rpe-value" id="rpeValue">7</span></label>
+            <input type="range" id="logRPE" min="1" max="10" value="7" step="1">
+            <div class="rpe-labels">
+              <span>Easy</span>
+              <span>Max</span>
+            </div>
+          </div>
+        </div>
+        <div class="log-actions">
+          <button class="btn-secondary" id="logCancel">CANCEL</button>
+          <button class="btn-primary" id="logSave">SAVE SET</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <button class="rest-timer-fab" id="restTimerFab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        REST
+      </button>
+      <button class="generate-report-btn" id="generateReport">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        GENERATE REPORT
+      </button>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
